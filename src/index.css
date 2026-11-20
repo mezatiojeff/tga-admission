@@ -1,0 +1,636 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
+@import "tailwindcss";
+
+:root {
+    --font-sans: "DM Sans", sans-serif;
+    --font-serif: "DM Serif Display", serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        min-width: 280px;
+        font-family: var(--font-sans);
+        background: #f8f5ec;
+        color: #17130a;
+        overflow-x: hidden;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    section[id] {
+        scroll-margin-top: calc(5rem + env(safe-area-inset-top));
+    }
+
+    ::selection {
+        background: #d4af37;
+        color: #0a0a0a;
+    }
+}
+
+@layer components {
+    .section-space {
+        padding-block: clamp(5.5rem, 10vw, 8.5rem);
+    }
+
+    .section-title {
+        max-width: 720px;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+    }
+
+    .section-title .title-accent {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-position: 0 94%;
+        background-repeat: no-repeat;
+        background-size: 0 2px;
+        transition: background-size 500ms ease;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    section:hover .section-title .title-accent {
+        background-size: 100% 2px;
+    }
+
+    .button-primary {
+        display: inline-flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f3d27a 0%, #d4af37 48%, #b8891f 100%);
+        padding: 0.8rem 1.5rem;
+        color: #0a0a0a;
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: 180ms ease;
+    }
+
+    .button-primary:hover {
+        background: linear-gradient(135deg, #f8dd8c 0%, #e2bc4a 48%, #c99a26 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgb(212 175 55 / 28%);
+    }
+
+    .button-secondary {
+        display: inline-flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 999px;
+        padding: 0.8rem 1.5rem;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: 180ms ease;
+    }
+
+    .button-secondary:hover {
+        border-color: rgb(255 255 255 / 50%);
+        background: rgb(255 255 255 / 7%);
+    }
+
+    .nav-link {
+        position: relative;
+        transition: 180ms ease;
+    }
+
+    .nav-link:hover {
+        color: white;
+    }
+
+    .nav-link::after {
+        position: absolute;
+        right: 0;
+        bottom: -0.45rem;
+        left: 0;
+        height: 1px;
+        background: #d4af37;
+        content: "";
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 220ms ease;
+    }
+
+    .nav-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    .nav-link.is-active {
+        color: white;
+    }
+
+    .nav-link.is-active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    .animated-link svg,
+    .button-primary svg {
+        transition: transform 220ms ease;
+    }
+
+    .animated-link:hover svg,
+    .button-primary:hover svg {
+        transform: translateX(5px);
+    }
+
+    .lift-card,
+    .trust-card,
+    .testimonial-card {
+        transition:
+            transform 300ms ease,
+            box-shadow 300ms ease,
+            border-color 300ms ease,
+            background-color 300ms ease;
+    }
+
+    .lift-card:hover,
+    .testimonial-card:hover {
+        border-color: rgb(212 175 55 / 50%);
+        transform: translateY(-8px);
+        box-shadow: 0 24px 55px rgb(23 19 10 / 12%);
+    }
+
+    .trust-card:hover {
+        border-color: rgb(0 0 0 / 35%);
+        background: rgb(0 0 0 / 16%);
+        transform: translateY(-6px) rotate(-0.5deg);
+    }
+
+    .service-card::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: #d4af37;
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 350ms ease;
+    }
+
+    .service-card:hover::after {
+        transform: scaleX(1);
+    }
+
+    .service-card>span,
+    .service-card h3,
+    .service-card p {
+        transition: transform 300ms ease;
+    }
+
+    .service-card:hover h3 {
+        transform: translateY(-4px);
+    }
+
+    .step-card span:first-of-type {
+        transition:
+            transform 300ms ease,
+            box-shadow 300ms ease;
+    }
+
+    .step-card:hover span:first-of-type {
+        transform: translateY(-6px) scale(1.08);
+        box-shadow: 0 16px 30px rgb(212 175 55 / 35%);
+    }
+
+    .image-reveal img {
+        transition: transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .image-reveal:hover img {
+        transform: scale(1.06);
+    }
+
+    .stat-item strong {
+        transition: transform 250ms ease;
+    }
+
+    .stat-item:hover strong {
+        transform: translateY(-4px) scale(1.06);
+    }
+
+    .check-dot {
+        display: grid;
+        height: 22px;
+        width: 22px;
+        place-items: center;
+        border-radius: 999px;
+        background: rgb(212 175 55 / 18%);
+        color: #e6c14a;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .form-input {
+        margin-top: 0.55rem;
+        width: 100%;
+        border: 1px solid rgb(23 19 10 / 14%);
+        border-radius: 0.8rem;
+        background: #f6f2e7;
+        padding: 0.9rem 1rem;
+        color: #17130a;
+        font-size: 0.9rem;
+        font-weight: 400;
+        outline: none;
+        transition: 160ms ease;
+    }
+
+    .form-input:focus {
+        border-color: #b8891f;
+        box-shadow: 0 0 0 3px rgb(212 175 55 / 20%);
+    }
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+    background-size: 70px 70px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    animation: grid-drift 18s linear infinite;
+}
+
+.site-header {
+    padding-top: calc(0.75rem + env(safe-area-inset-top));
+}
+
+.hero-section {
+    padding-top: calc(5rem + env(safe-area-inset-top));
+}
+
+.mobile-menu {
+    max-height: calc(100svh - 6rem - env(safe-area-inset-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.mobile-contact {
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.stats-grid> :nth-child(odd) {
+    border-right: 1px solid rgb(23 19 10 / 10%);
+}
+
+.stats-grid> :nth-child(-n + 2) {
+    border-bottom: 1px solid rgb(23 19 10 / 10%);
+}
+
+.hero-title .title-accent {
+    transition: text-shadow 350ms ease;
+}
+
+.hero-title:hover .title-accent {
+    text-shadow: 0 16px 35px rgb(212 175 55 / 35%);
+}
+
+.floating-card {
+    animation: float-card 4.5s ease-in-out infinite;
+}
+
+.student-story::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 0%);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    transition:
+        border-color 350ms ease,
+        inset 350ms ease;
+}
+
+.student-story:hover::after {
+    inset: 0.65rem;
+    border-color: rgb(255 255 255 / 35%);
+}
+
+@keyframes float-card {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+@keyframes grid-drift {
+    to {
+        background-position: 70px 70px;
+    }
+}
+
+@media (min-width: 768px) {
+    .stats-grid> :not(:last-child) {
+        border-right: 1px solid rgb(23 19 10 / 10%);
+    }
+
+    .stats-grid> :nth-child(-n + 2) {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .section-space {
+        padding-block: 4.5rem;
+    }
+
+    .section-title {
+        font-size: clamp(2.25rem, 11vw, 3.25rem);
+        line-height: 1.04;
+    }
+
+    .hero-title {
+        font-size: clamp(2.75rem, 14vw, 4rem);
+        line-height: 0.96;
+    }
+
+    .hero-visual {
+        width: calc(100% - 0.5rem);
+    }
+}
+
+@media (hover: none) {
+    .student-story>div:last-child {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* ---------- Révélation des titres (mot par mot, masquée) ---------- */
+.title-accent {
+    color: #8c6508;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.035em;
+}
+
+/* Le masque coupe le mot ; le padding/margin négatif évite de rogner
+   les jambages (g, p, y) et l'italique du serif. */
+.reveal-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.08em 0.06em 0.18em;
+    margin: -0.08em -0.06em -0.18em;
+}
+
+.reveal-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(110%) rotate(4deg);
+    transform-origin: 0 100%;
+    transition:
+        transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 700ms ease;
+    will-change: transform;
+}
+
+.is-visible .reveal-word-inner {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-word-inner {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Apparition au scroll (paragraphes, cartes, images) ----------
+   On anime les propriétés individuelles `translate` / `scale` pour ne pas
+   entrer en conflit avec les `transform` des effets de survol existants. */
+.reveal {
+    opacity: 0;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    animation: reveal-up 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+}
+
+/* Dévoilement en "rideau" pour les grandes images.
+   Le rideau est un pseudo-élément : l'élément observé reste lui-même visible,
+   ce qui garantit que l'apparition se déclenche toujours. */
+.reveal-clip {
+    position: relative;
+    --curtain: #f8f5ec;
+}
+
+.student-story.reveal-clip {
+    --curtain: #0a0a0a;
+}
+
+.reveal-clip::before {
+    position: absolute;
+    inset: -1px;
+    z-index: 10;
+    background: var(--curtain);
+    content: "";
+    pointer-events: none;
+    transform-origin: 50% 100%;
+}
+
+.reveal-clip.is-visible::before {
+    animation: curtain-open 1300ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-clip.is-visible img {
+    animation: reveal-zoom 1700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes curtain-open {
+    0% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    99% {
+        transform: scaleY(0.001);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+}
+
+@keyframes reveal-zoom {
+    from {
+        scale: 1.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+    }
+
+    .reveal-clip::before {
+        display: none;
+    }
+}
+
+/* ---------- Menu mobile : ouverture/fermeture fluide ---------- */
+.mobile-menu-wrap {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 350ms;
+}
+
+.mobile-menu-wrap.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* ---------- Mobile : le soulignement des titres se dessine tout seul ---------- */
+@media (hover: none) {
+    .section-title.is-visible .title-accent {
+        background-size: 100% 2px;
+        transition: background-size 700ms ease 900ms;
+    }
+}
+
+/* Mots en italique des titres : or vif quand le fond est noir */
+.text-white .title-accent {
+    color: #e6c14a;
+}
+
+/* ---------- Hero : images qui défilent en fond ---------- */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition:
+        opacity 1600ms ease,
+        transform 9000ms linear;
+    will-change: opacity, transform;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* Mobile : cadrage de chaque photo sur son sujet + texte lisible sans assombrir le fond */
+@media (max-width: 1023px) {
+    .hero-slide[src*="hero-shanghai"] {
+        object-position: 26% 50%;
+    }
+
+    .hero-slide[src*="hero-depart"] {
+        object-position: 42% 50%;
+    }
+
+    .hero-slide[src*="hero-etudiants"] {
+        object-position: 50% 40%;
+    }
+
+    .hero-slide[src*="hero-chengdu"] {
+        object-position: 42% 50%;
+    }
+
+    .hero-slide[src*="hero-equipe"] {
+        object-position: 48% 40%;
+    }
+
+    /* Fondu par masque : le bas de l'image devient transparent, donc aucune
+       rangée de pixels ne reste coupée net (évite le trait clair sur iPhone). */
+    .hero-bg {
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    }
+
+    .hero-section h1,
+    .hero-section p {
+        text-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+    }
+}
+
+.hero-dot-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #d4af37;
+}
+
+.hero-dot-fill.is-active {
+    animation: hero-dot-fill linear forwards;
+}
+
+@keyframes hero-dot-fill {
+    to {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide.is-active {
+        transform: none;
+    }
+}
+
+/* iPhone : un champ de moins de 16 px déclenche un zoom automatique à la saisie */
+@media (max-width: 767px) {
+    .form-input {
+        font-size: 1rem;
+    }
+}
