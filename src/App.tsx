@@ -413,11 +413,11 @@ const faqs = [
     },
     {
         q: {
-            fr: "Est-ce que TGA offre des cours d'anglais ?",
+            fr: "Est-ce que TGA offre des cours d'anglais et de chinois ?",
             en: "Does TGA offer English courses?",
         },
         a: {
-            fr: "Eh bien oui. Nous proposons des cours d'anglais pour vous aider à améliorer vos compétences linguistiques avant de commencer vos études en Chine.",
+            fr: "Eh bien oui. Nous proposons des cours d'anglais et de chinois pour vous aider à améliorer vos compétences linguistiques avant de commencer vos études en Chine.",
             en: "Yes. We offer English courses to help you improve your language skills before starting your studies in China.",
         },
     },
@@ -1397,17 +1397,17 @@ export default function App() {
                                 </span>
                             </div>
 
-                            <a href="https://www.facebook.com/share/1EnUn3zu3y/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4">
+                            <a href="https://www.facebook.com/share/1CEpaxMc4y/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4">
                                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#4267B2]/20 text-[#4267B2]">
                                     <Icon name="facebook" size={20} />
                                 </span>
                                 <span>
                                     <small className="block text-white/62">Facebook</small>
-                                    <b className="text-sm">TGA Admission Official</b>
+                                    <b className="text-sm">TGA Group Education Official</b>
                                 </span>
                             </a>
 
-                            <a href="https://vt.tiktok.com/ZSpprDPoa/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4">
+                            <a href="https://www.tiktok.com/@tga.groupeducation21" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4">
                                 <span className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white">
                                     <Icon name="tiktok" size={20} />
                                 </span>
