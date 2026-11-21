@@ -418,7 +418,7 @@ const faqs = [
         },
         a: {
             fr: "Eh bien oui. Nous proposons des cours d'anglais et de chinois pour vous aider à améliorer vos compétences linguistiques avant de commencer vos études en Chine.",
-            en: "Yes. We offer English courses to help you improve your language skills before starting your studies in China.",
+            en: "Yes. We offer English and Chinese courses to help you improve your language skills before starting your studies in China.",
         },
     },
     {
