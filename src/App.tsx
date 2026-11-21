@@ -414,7 +414,7 @@ const faqs = [
     {
         q: {
             fr: "Est-ce que TGA offre des cours d'anglais et de chinois ?",
-            en: "Does TGA offer English courses?",
+            en: "Does TGA offer English and Chinese courses?",
         },
         a: {
             fr: "Eh bien oui. Nous proposons des cours d'anglais et de chinois pour vous aider à améliorer vos compétences linguistiques avant de commencer vos études en Chine.",
